@@ -5,8 +5,11 @@ import static gregtech.api.recipe.RecipeMaps.amplifierRecipes;
 
 import net.minecraft.item.ItemStack;
 
-import gregtech.api.enums.Materials;
+import com.ruling_0.materiallib.api.MaterialLibAPI;
+
 import gregtech.api.enums.TierEU;
+import gregtech.api.enums.materials.FluidShapes;
+import gregtech.api.enums.materials.Materials;
 import gttweaker.mods.AddMultipleRecipeAction;
 import minetweaker.MineTweakerAPI;
 import minetweaker.annotations.ModOnly;
@@ -42,7 +45,8 @@ public class Amplifabricator {
                     RA.stdBuilder()
                         .itemInputs(input)
                         .duration(duration)
-                        .fluidOutputs(Materials.UUAmplifier.getFluid(UUAQuantity))
+                        .fluidOutputs(
+                            MaterialLibAPI.getFluidStack(Materials.UUAmplifier, FluidShapes.fluidGt, UUAQuantity))
                         .eut(TierEU.RECIPE_LV)
                         .addTo(amplifierRecipes);
                 }
